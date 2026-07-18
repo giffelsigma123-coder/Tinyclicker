@@ -1,0 +1,46 @@
+{
+  "name": "tinyclicker-pro",
+  "version": "1.0.1",
+  "description": "TinyClicker Pro with Auto-Updates",
+  "main": "app.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/giffelsigma123-coder/Tinyclicker.git"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.43.0",
+    "electron-updater": "^6.2.1",
+    "koffi": "^2.6.12"
+  },
+  "devDependencies": {
+    "electron": "^29.1.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.tinyclicker.pro",
+    "productName": "TinyClicker Pro",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "giffelsigma123-coder",
+        "repo": "Tinyclicker"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "runAfterFinish": true
+    }
+  }
+}
